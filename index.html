@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4eedf" />
+  <meta name="description" content="每天几分钟，把 AI 编程里遇见的英语听懂、跟上、记下来。" />
+  <title>每天开口 · 英语跟读练习册</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#today" aria-label="每天开口 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span class="brand-copy"><strong>每天开口</strong><small>把遇见的英语，变成自己的</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link active" data-view="today"><span class="nav-dot"></span>今日练习</button>
+        <button class="nav-link" data-view="words">单词坐标</button>
+        <button class="nav-link" data-view="review">复习词库 <span class="nav-count" id="review-nav-count">0</span></button>
+        <button class="nav-link" data-view="progress">学习记录</button>
+      </nav>
+      <button class="profile-chip" id="profile-button" title="本地学习，不需要注册"><span class="profile-avatar">J</span><span>我的练习册</span><span class="local-dot" aria-label="本地保存"></span></button>
+      <button class="mobile-menu" id="mobile-menu" aria-label="打开导航">☰</button>
+    </header>
+    <main id="app-main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <span><span class="footer-spark">✳</span> 小步练习，常常开口。</span>
+      <button id="about-method">为什么这样练？</button>
+      <span class="privacy-note">进度只保存在这台浏览器里</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="method-dialog" class="method-dialog">
+    <button class="dialog-close" id="close-method" aria-label="关闭">×</button>
+    <div class="eyebrow">练习设计 · 不求多，只求常常开口</div>
+    <h2>把英语放回你每天会遇见的地方</h2>
+    <p>今天的句子优先选自 AI、编程和计算机工作语境。听一遍、看懂意思、跟读几次，再把记不牢的词写进自己的坐标笔记。它借鉴了 GitHub 英语学习资源清单里提到的 shadowing（跟读）和 sentence mining（从真实内容摘句），也参考了开源学习工具常见的查词、卡片复习与视频跟读流程。</p>
+    <p>这不是“最快学会英语”的承诺。GitHub 清单不是学习效果或使用人数排名；蔡志忠的 X/Y 轴英语记忆法在这里作为二手资料启发的个人记录形式，不是经过验证的通用方法。试着用对自己有画面的线索，留下能复用的记忆。</p>
+    <div class="source-links"><a href="https://github.com/yvoronoy/awesome-english" target="_blank" rel="noreferrer">GitHub · Awesome English 学习资源清单 ↗</a><a href="https://github.com/PandoraReads/language-made-easy-lite" target="_blank" rel="noreferrer">GitHub · Language Made Easy 开源学习工作台 ↗</a><a href="https://m.douban.com/note/822107842/" target="_blank" rel="noreferrer">蔡志忠 X/Y 轴说法的二手转述 ↗</a></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
