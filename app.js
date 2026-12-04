@@ -84,8 +84,34 @@
   function plusDays(n){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return dateKey(d); }
   function persist(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { toast('浏览器暂时无法保存，请检查本地存储设置。'); } updateReviewCount(); }
   function toast(msg){ const el=$('#toast'); if(!el)return; el.textContent=msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),3000); }
+  function bundledAudioPath(text){
+    const value=String(text||'').trim();
+    const word=vocabulary.find(x=>x.word===value);
+    if(word)return `audio/generated/split/words/${word.id}.mp3`;
+    const curiosity=curiosityWords.find(x=>x.word===value);
+    if(curiosity)return `audio/generated/split/curiosity/${curiosity.word}.mp3`;
+    const example=vocabulary.find(x=>x.sentence===value);
+    if(example)return `audio/generated/split/sentences/${example.id}.mp3`;
+    const lessonIndex=lessons.findIndex(x=>x.sentence===value);
+    return lessonIndex>=0?`audio/generated/split/sentences/lesson-${lessonIndex+1}.mp3`:'';
+  }
+  let activeAudio=null;
   function speak(text, rate=1){
-    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){ toast('此浏览器没有语音朗读功能，请换用最新版 Edge 或 Chrome。'); return; }
+    const file=bundledAudioPath(text);
+    if(file){
+      window.speechSynthesis?.cancel();
+      if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;}
+      const audio=new Audio(file); activeAudio=audio; audio.playbackRate=rate;
+      let failed=false;
+      const fallback=()=>{if(failed)return;failed=true;activeAudio=null;playWithBrowserVoice(text,rate);};
+      audio.onerror=fallback;
+      audio.play().catch(fallback);
+      return;
+    }
+    playWithBrowserVoice(text,rate);
+  }
+  function playWithBrowserVoice(text,rate){
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){ toast('这段语音暂时无法播放，请检查浏览器和设备音量。'); return; }
     const engine=window.speechSynthesis;
     engine.cancel();
     const utterance=new SpeechSynthesisUtterance(text);
@@ -94,7 +120,7 @@
     utterance.voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
     utterance.onerror=(event)=>{ if(event.error!=='canceled'&&event.error!=='interrupted') toast('浏览器语音没有播放出来。请检查设备音量/静音，并在系统语音设置中安装英文语音。'); };
     engine.speak(utterance);
-    window.setTimeout(()=>{ if(engine.pending||engine.speaking)return; if(!voices.length) toast('浏览器未提供英文语音声音；请检查 Edge/Chrome 与系统语音设置。'); },900);
+    window.setTimeout(()=>{ if(engine.pending||engine.speaking)return; if(!voices.length) toast('浏览器没有英文语音；请检查设备音量。'); },900);
   }
   function streak(){ let n=0, d=new Date(); if(!state.checkins.includes(dateKey(d))) d.setDate(d.getDate()-1); while(state.checkins.includes(dateKey(d))){ n++; d.setDate(d.getDate()-1); } return n; }
   function currentLesson(){ const origin=new Date(2025,0,1); const now=new Date(); const day=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-origin)/86400000); return lessons[((day%lessons.length)+lessons.length)%lessons.length]; }
