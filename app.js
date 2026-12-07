@@ -901,10 +901,11 @@
     if(word)return `audio/generated/split/words/${word.id}.${word.audioExt||'mp3'}`;
     const curiosity=curiosityWords.find(x=>x.word===value);
     if(curiosity)return `audio/generated/split/curiosity/${curiosity.word}.mp3`;
+    const lessonIndex=lessons.findIndex(x=>x.sentence===value);
+    if(lessonIndex>=0)return `audio/generated/split/sentences/lesson-${lessonIndex+1}.${lessons[lessonIndex].audioExt||'mp3'}`;
     const example=vocabulary.find(x=>x.sentence===value);
     if(example)return `audio/generated/split/sentences/${example.id}.${example.audioExt||'mp3'}`;
-    const lessonIndex=lessons.findIndex(x=>x.sentence===value);
-    return lessonIndex>=0?`audio/generated/split/sentences/lesson-${lessonIndex+1}.${lessons[lessonIndex].audioExt||'mp3'}`:'';
+    return '';
   }
   let activeAudio=null;
   function speak(text, rate=1){
