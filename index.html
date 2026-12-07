@@ -3,45 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f4eedf" />
-  <meta name="description" content="每天几分钟，把 AI 编程里遇见的英语听懂、跟上、记下来。" />
-  <title>每天开口 · 英语跟读练习册</title>
+  <meta name="theme-color" content="#f6f7f4" />
+  <meta name="description" content="练习 AI、电脑和编程工作中常用的英语词汇与句子，每日跟读并安排复习。" />
+  <title>每天开口｜AI 与编程工作英语</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261207" />
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#today" aria-label="每天开口 首页">
         <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
-        <span class="brand-copy"><strong>每天开口</strong><small>把遇见的英语，变成自己的</small></span>
+        <span class="brand-copy"><strong>每天开口</strong><small>AI、电脑和编程英语</small></span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <button class="nav-link active" data-view="today"><span class="nav-dot"></span>今日练习</button>
+        <button class="nav-link active" data-view="today">今日练习</button>
         <button class="nav-link" data-view="words">每日词汇</button>
         <button class="nav-link" data-view="review">复习安排 <span class="nav-count" id="review-nav-count">0</span></button>
         <button class="nav-link" data-view="progress">学习记录</button>
       </nav>
-      <button class="profile-chip" id="profile-button" title="本地学习，不需要注册"><span class="profile-avatar">J</span><span>我的练习册</span><span class="local-dot" aria-label="本地保存"></span></button>
-      <button class="mobile-menu" id="mobile-menu" aria-label="打开导航">☰</button>
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
     </header>
     <main id="app-main" tabindex="-1"></main>
     <footer class="site-footer">
-      <span><span class="footer-spark">✳</span> 小步练习，常常开口。</span>
-      <button id="about-method">为什么这样练？</button>
+      <span>AI、电脑和编程英语练习</span>
+      <button id="about-method" type="button">学习方法与来源</button>
       <span class="privacy-note">进度只保存在这台浏览器里</span>
     </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="method-dialog" class="method-dialog">
-    <button class="dialog-close" id="close-method" aria-label="关闭">×</button>
-    <div class="eyebrow">练习设计 · 不求多，只求常常开口</div>
-    <h2>把英语放回你每天会遇见的地方</h2>
-    <p>今天的句子优先选自 AI、编程和计算机工作语境。听一遍、看懂意思、跟读几次，再把记不牢的词写进自己的坐标笔记。它借鉴了 GitHub 英语学习资源清单里提到的 shadowing（跟读）和 sentence mining（从真实内容摘句），也参考了开源学习工具常见的查词、卡片复习与视频跟读流程。</p>
-    <p>这不是“最快学会英语”的承诺。GitHub 清单不是学习效果或使用人数排名；蔡志忠的 X/Y 轴英语记忆法在这里作为二手资料启发的个人记录形式，不是经过验证的通用方法。试着用对自己有画面的线索，留下能复用的记忆。</p>
-    <div class="source-links"><a href="https://github.com/yvoronoy/awesome-english" target="_blank" rel="noreferrer">GitHub · Awesome English 学习资源清单 ↗</a><a href="https://github.com/PandoraReads/language-made-easy-lite" target="_blank" rel="noreferrer">GitHub · Language Made Easy 开源学习工作台 ↗</a><a href="https://m.douban.com/note/822107842/" target="_blank" rel="noreferrer">蔡志忠 X/Y 轴说法的二手转述 ↗</a></div>
+  <dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title">
+    <button class="dialog-close" id="close-method" type="button" aria-label="关闭">×</button>
+    <div class="eyebrow">学习方法</div>
+    <h2 id="method-title">为什么练工作英语</h2>
+    <p>每天练一句 AI、电脑或编程场景里的英语，再从词汇卡里学词、回顾到期内容。跟读可以帮助熟悉句子节奏；它不是口语评分，也不代表几天内就能学会英语。</p>
+    <p>GitHub 上的 Awesome English 是学习资源清单，不是用户数排名。蔡志忠 X/Y 轴学英语的说法来自二手转述，不是经验证的通用方法。</p>
+    <div class="source-links"><a href="https://github.com/yvoronoy/awesome-english" target="_blank" rel="noreferrer">GitHub · Awesome English ↗</a><a href="https://github.com/PandoraReads/language-made-easy-lite" target="_blank" rel="noreferrer">GitHub · Language Made Easy Lite ↗</a><a href="https://m.douban.com/note/822107842/" target="_blank" rel="noreferrer">蔡志忠 X/Y 轴说法的二手转述 ↗</a></div>
   </dialog>
-  <script src="/app.js?v=audio-fix-20261204" defer></script>
+  <script src="/app.js?v=20261207" defer></script>
 </body>
 </html>
